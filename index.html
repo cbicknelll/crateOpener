@@ -67,6 +67,19 @@
           <div class="particle-layer" id="particle-layer"></div>
         </div>
 
+        <div class="progress-row">
+          <div class="streak-card">
+            <div class="streak-header">
+              <span>Opening Streak</span>
+              <span id="streak-count">0/5</span>
+            </div>
+            <div class="streak-bar">
+              <div id="streak-fill" class="streak-fill"></div>
+            </div>
+            <p>Every 5 opens grants a bonus credit burst.</p>
+          </div>
+        </div>
+
         <div class="drop-rates">
           <h3>Drop Rates</h3>
           <div id="drop-rate-list" class="rate-list"></div>
@@ -94,6 +107,8 @@
   <audio id="audio-reveal" preload="auto"></audio>
   <audio id="audio-buy" preload="auto"></audio>
   <audio id="audio-sell" preload="auto"></audio>
+
+  <div id="toast-layer" class="toast-layer"></div>
 
   <script src="script.js"></script>
 </body>

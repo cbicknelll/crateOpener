@@ -346,6 +346,47 @@ select {
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.progress-row {
+  display: flex;
+  gap: 16px;
+}
+
+.streak-card {
+  flex: 1;
+  background: rgba(12, 18, 30, 0.7);
+  border-radius: 18px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 18px rgba(91, 228, 255, 0.08);
+}
+
+.streak-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.streak-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.streak-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5be4ff, #ff7cf6);
+  transition: width 0.3s ease;
+}
+
+.streak-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .rate-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -443,6 +484,49 @@ select {
   border-radius: 50%;
   opacity: 0;
   animation: burst 1.4s ease-out forwards;
+}
+
+.toast-layer {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.toast {
+  background: rgba(20, 26, 40, 0.95);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  animation: toast-in 0.3s ease, toast-out 0.3s ease 2.4s forwards;
+}
+
+.toast strong {
+  color: var(--accent);
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateX(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    transform: translateX(10px);
+    opacity: 0;
+  }
 }
 
 @keyframes burst {

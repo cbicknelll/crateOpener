@@ -15,6 +15,9 @@ const prevPageBtn = document.getElementById("prev-page");
 const nextPageBtn = document.getElementById("next-page");
 const pageIndicator = document.getElementById("page-indicator");
 const crateStage = document.getElementById("crate-stage");
+const streakCount = document.getElementById("streak-count");
+const streakFill = document.getElementById("streak-fill");
+const toastLayer = document.getElementById("toast-layer");
 
 const rarityOrder = ["Common", "Uncommon", "Rare", "Epic", "Legendary"];
 const rarityColors = {
@@ -162,6 +165,7 @@ const state = {
   inventory: [],
   page: 0,
   isOpening: false,
+  streak: 0,
 };
 
 const pageSize = 12;
@@ -208,6 +212,9 @@ const updateStats = () => {
   const crateType = crateSelect.value;
   currencyEl.textContent = state.currency;
   crateCountEl.textContent = state.crates[crateType] ?? 0;
+  openCrateBtn.disabled = state.isOpening || (state.crates[crateType] ?? 0) <= 0;
+  updateCrateOptions();
+  updateStreak();
 };
 
 const buildCrateOptions = () => {
@@ -215,8 +222,19 @@ const buildCrateOptions = () => {
   crateCatalog.forEach((crate) => {
     const option = document.createElement("option");
     option.value = crate.id;
-    option.textContent = `${crate.name} — ${crate.price} credits`;
+    option.textContent = crate.name;
     crateSelect.appendChild(option);
+  });
+  updateCrateOptions();
+};
+
+const updateCrateOptions = () => {
+  crateCatalog.forEach((crate, index) => {
+    const owned = state.crates[crate.id] ?? 0;
+    const option = crateSelect.options[index];
+    if (option) {
+      option.textContent = `${crate.name} — ${crate.price} credits (Owned: ${owned})`;
+    }
   });
 };
 
@@ -305,9 +323,24 @@ const renderInventory = () => {
   pageIndicator.textContent = `Page ${state.page + 1}`;
 };
 
+const updateStreak = () => {
+  const progress = (state.streak % 5) / 5;
+  streakFill.style.width = `${progress * 100}%`;
+  streakCount.textContent = `${state.streak % 5}/5`;
+};
+
+const addToast = (message, highlight) => {
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = highlight ? `${message} <strong>${highlight}</strong>` : message;
+  toastLayer.appendChild(toast);
+  setTimeout(() => toast.remove(), 2800);
+};
+
 const openCrate = async () => {
   const crate = getSelectedCrate();
   if (state.isOpening || (state.crates[crate.id] ?? 0) <= 0) {
+    addToast("You need a crate to open.", "Buy one");
     return;
   }
   state.isOpening = true;
@@ -368,7 +401,14 @@ const openCrate = async () => {
 
   state.inventory.unshift(finalItem);
   state.page = 0;
+  state.streak += 1;
+  if (state.streak % 5 === 0) {
+    state.currency += 75;
+    addToast("Streak bonus!", "+75 credits");
+    playTone({ type: "triangle", startFreq: 640, endFreq: 840, duration: 0.3, volume: 0.22, slide: true });
+  }
   renderInventory();
+  updateStats();
 
   setTimeout(() => {
     crateStage.classList.remove("screen-shake");
@@ -376,6 +416,7 @@ const openCrate = async () => {
     openCrateBtn.disabled = false;
     buyCrateBtn.disabled = false;
     crateSelect.disabled = false;
+    updateStats();
   }, 700);
 };
 
@@ -383,12 +424,14 @@ const buyCrate = () => {
   const crate = getSelectedCrate();
   if (state.currency < crate.price) {
     playTone({ type: "triangle", startFreq: 180, endFreq: 120, duration: 0.2, volume: 0.2, slide: true });
+    addToast("Not enough credits.", `${crate.price} required`);
     return;
   }
   state.currency -= crate.price;
   state.crates[crate.id] = (state.crates[crate.id] ?? 0) + 1;
   updateStats();
   playTone({ type: "triangle", startFreq: 520, endFreq: 720, duration: 0.25, volume: 0.2, slide: true });
+  addToast("Crate acquired!", `+1 ${crate.name}`);
 };
 
 const sellItem = (index) => {
@@ -399,6 +442,7 @@ const sellItem = (index) => {
   updateStats();
   renderInventory();
   playTone({ type: "sine", startFreq: 260, endFreq: 420, duration: 0.22, volume: 0.18, slide: true });
+  addToast("Skin sold", `+${raritySellValue[item.rarity]} credits`);
 };
 
 const changePage = (direction) => {
@@ -422,8 +466,14 @@ crateSelect.addEventListener("change", () => {
   updateStats();
 });
 
-openCrateBtn.addEventListener("click", openCrate);
-buyCrateBtn.addEventListener("click", buyCrate);
+openCrateBtn.addEventListener("click", () => {
+  playTone({ type: "square", startFreq: 240, endFreq: 320, duration: 0.16, volume: 0.18, slide: true });
+  openCrate();
+});
+buyCrateBtn.addEventListener("click", () => {
+  playTone({ type: "triangle", startFreq: 360, endFreq: 520, duration: 0.18, volume: 0.18, slide: true });
+  buyCrate();
+});
 
 buildCrateOptions();
 renderDropRates();
