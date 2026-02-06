@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crate Opener</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Crate Opener</h1>
+          <p>Cosmetic-only, zero real-world value.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="label">Currency</span>
+          <span id="currency" class="value">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Crates</span>
+          <span id="crate-count" class="value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="crate-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Crate Lab</h2>
+            <p>Press open and the reveal happens instantly — no extra clicks.</p>
+          </div>
+          <div class="crate-controls">
+            <label>
+              Select crate
+              <select id="crate-select"></select>
+            </label>
+            <button id="buy-crate" class="btn secondary">Buy Crate</button>
+            <button id="open-crate" class="btn primary">Open Crate</button>
+          </div>
+        </div>
+
+        <div class="crate-stage" id="crate-stage">
+          <div class="stage-bg"></div>
+          <div class="crate-visual" id="crate-visual">
+            <div class="crate-face"></div>
+            <div class="crate-glow"></div>
+          </div>
+          <div class="reveal-card" id="reveal-card">
+            <div class="reveal-header">
+              <span id="reveal-name">Ready to open</span>
+              <span id="reveal-rarity" class="rarity-pill">—</span>
+            </div>
+            <div class="reveal-skin" id="reveal-skin"></div>
+            <div class="reveal-footer">
+              <span id="reveal-detail">Crate opening is simulated and cosmetic-only.</span>
+            </div>
+          </div>
+          <div class="particle-layer" id="particle-layer"></div>
+        </div>
+
+        <div class="progress-row">
+          <div class="streak-card">
+            <div class="streak-header">
+              <span>Opening Streak</span>
+              <span id="streak-count">0/5</span>
+            </div>
+            <div class="streak-bar">
+              <div id="streak-fill" class="streak-fill"></div>
+            </div>
+            <p>Every 5 opens grants a bonus credit burst.</p>
+          </div>
+        </div>
+
+        <div class="drop-rates">
+          <h3>Drop Rates</h3>
+          <div id="drop-rate-list" class="rate-list"></div>
+        </div>
+      </section>
+
+      <section class="inventory-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Inventory</h2>
+            <p>View-only collection with sell options for duplicates.</p>
+          </div>
+          <div class="inventory-controls">
+            <button id="prev-page" class="btn ghost">Prev</button>
+            <span id="page-indicator">Page 1</span>
+            <button id="next-page" class="btn ghost">Next</button>
+          </div>
+        </div>
+        <div id="inventory-grid" class="inventory-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="audio-click" preload="auto"></audio>
+  <audio id="audio-reveal" preload="auto"></audio>
+  <audio id="audio-buy" preload="auto"></audio>
+  <audio id="audio-sell" preload="auto"></audio>
+
+  <div id="toast-layer" class="toast-layer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
